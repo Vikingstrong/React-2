@@ -1,0 +1,75 @@
+export interface Product {
+    id: number,
+    name: string,
+    category: string,
+    image: string,
+    price: number,
+    oldPrice: number
+}
+
+export const products: Product[] = [
+  {
+    id: 1,
+    name: "Syltherine",
+    category: "Stylish cafe chair",
+    image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
+    price: 2500000,
+    oldPrice: 3500000,
+  },
+  {
+    id: 2,
+    name: "Leviosa",
+    category: "Stylish cafe chair",
+    image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80",
+    price: 2500000,
+    oldPrice: 3000000,
+  },
+  {
+    id: 3,
+    name: "Lolito",
+    category: "Luxury big sofa",
+    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
+    price: 7000000,
+    oldPrice: 14000000,
+  },
+  {
+    id: 4,
+    name: "Respira",
+    category: "Outdoor bar table and stool",
+    image: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80",
+    price: 500000,
+    oldPrice: 800000,
+  },
+  {
+    id: 5,
+    name: "Grifo",
+    category: "Night lamp",
+    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+    price: 1500000,
+    oldPrice: 2000000,
+  },
+  {
+    id: 6,
+    name: "Muggo",
+    category: "Small mug",
+    image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+    price: 150000,
+    oldPrice: 300000,
+  },
+  {
+    id: 7,
+    name: "Pingky",
+    category: "Cute bed set",
+    image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
+    price: 7000000,
+    oldPrice: 14000000,
+  },
+  {
+    id: 8,
+    name: "Potty",
+    category: "Minimalist flower pot",
+    image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80",
+    price: 500000,
+    oldPrice: 1000000,
+  },
+];
