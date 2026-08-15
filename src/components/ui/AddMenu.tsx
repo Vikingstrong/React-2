@@ -39,7 +39,7 @@ export default function AddMenu({state, changeState}) {
             <TextField required onChange={(e) => setNewTask({...newTask, name: e.target.value})} value={newTask.name} sx={{width: 250}} placeholder="Name"/>
             <TextField onChange={(e) => setNewTask({...newTask, description: e.target.value})} value={newTask.description} sx={{width: 250}} placeholder="Desription"/>
             <div className="flex justify-between items-center px-2 py-3 border border-gray-400 rounded-sm">
-                <p>Complited: </p>
+                <p>Status: </p>
                 <input className="w-4 h-4 accent-green-500" onChange={() => setNewTask({...newTask, status: !newTask.status})} checked={newTask.status} type="checkbox"/>
             </div>
             <div className="flex justify-center gap-5 w-full">
