@@ -16,11 +16,8 @@ export default function AddMenu({state, changeState}) {
     })
 
     function addNewTask(){
-        setNewTask({
-            ...newTask,
-            id: Date.now()
-        })
-        dispatch(addTask(newTask))
+        const resTask = {...newTask, id:Date.now()}
+        dispatch(addTask(resTask))
         changeState(false)
         setNewTask({
             id: 0,
