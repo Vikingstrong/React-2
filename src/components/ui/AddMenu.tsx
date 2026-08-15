@@ -7,24 +7,26 @@ import { addTask } from "../../slices/todoSlice";
 
 export default function AddMenu({state, changeState}) {
     const dispatch = useDispatch()
-
-    const [newTask, setNewTask] = useState({
-        id: 0,
-        name: '',
-        description: '',
-        status: false
-    })
+    
+    const [name, setName] = useState('');
+    const [description, setDescription] = useState('')
+    const [file, setFile] = useState(null)
 
     function addNewTask(){
-        const resTask = {...newTask, id:Date.now()}
-        dispatch(addTask(resTask))
+        
+        const formData = new FormData()
+        formData.append('name', name);
+        formData.append('description', description)
+       
+        if(file){
+            formData.append('images', file)
+        }
+
+        dispatch(addTask(formData))
         changeState(false)
-        setNewTask({
-            id: 0,
-            name: '',
-            description: '',
-            status: false
-        })
+        setName('');
+        setDescription('');
+        setFile(null);
     }
 
   return (
@@ -33,12 +35,9 @@ export default function AddMenu({state, changeState}) {
             e.preventDefault()
             addNewTask()
         }}>
-            <TextField required onChange={(e) => setNewTask({...newTask, name: e.target.value})} value={newTask.name} sx={{width: 250}} placeholder="Name"/>
-            <TextField onChange={(e) => setNewTask({...newTask, description: e.target.value})} value={newTask.description} sx={{width: 250}} placeholder="Desription"/>
-            <div className="flex justify-between items-center px-2 py-3 border border-gray-400 rounded-sm">
-                <p>Status: </p>
-                <input className="w-4 h-4 accent-green-500" onChange={() => setNewTask({...newTask, status: !newTask.status})} checked={newTask.status} type="checkbox"/>
-            </div>
+            <TextField value={name} onChange={(e) => setName(e.target.value)} sx={{width: 250}} placeholder="Name"/>
+            <TextField value={description} onChange={(e) => setDescription(e.target.value)} sx={{width: 250}} placeholder="Desription"/>
+            <input onChange={(e) => setFile(e.target.files[0])} type="file" className="px-2 py-3 border border-gray-300 w-62 rounded-sm"/>
             <div className="flex justify-center gap-5 w-full">
                 <Button onClick={() => changeState(false)} variant="contained" color="error">Exit</Button>
                 <Button type="submit" variant="contained" color="success">Send</Button>
