@@ -4,6 +4,14 @@ import { lazy } from "react"
 
 const HomePg = lazy(() => import("./pages/Home"))
 
+const LoginPG = lazy(() => import('./pages/Auth/Login'))
+const RegisterPG = lazy(() => import('./pages/Auth/Register'))
+
+const ProfilePG = lazy(() => import('./pages/Profile'))
+
+const FoldersPG = lazy(() => import('./pages/Folders'))
+const FolderInfoPg = lazy(() => import('./pages/FolderInfo'))
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -12,6 +20,26 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <HomePg/>
+      },
+      {
+        path: "login",
+        element: <LoginPG/>
+      },
+      {
+        path: "register",
+        element: <RegisterPG/>
+      },
+      {
+        path: "profile",
+        element: <ProfilePG/>
+      },
+      {
+        path: "folders",
+        element: <FoldersPG/>
+      },
+      {
+        path: "folders/:id",
+        element: <FolderInfoPg/>
       }
     ]
   }
