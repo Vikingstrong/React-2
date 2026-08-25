@@ -12,6 +12,8 @@ const ProfilePG = lazy(() => import('./pages/Profile'))
 const FoldersPG = lazy(() => import('./pages/Folders'))
 const FolderInfoPg = lazy(() => import('./pages/FolderInfo'))
 
+const ContactInfoPG = lazy(() => import('./pages/Contacts/ContactInfo'))
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -40,6 +42,10 @@ const router = createBrowserRouter([
       {
         path: "folders/:id",
         element: <FolderInfoPg/>
+      },
+      {
+        path: "folders/:folderId/contacts/:contactId", //
+        element: <ContactInfoPG />
       }
     ]
   }

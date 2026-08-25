@@ -1,10 +1,22 @@
 import { Button } from "@mui/material";
 import { useAtom, useAtomValue } from "jotai";
-import { useParams } from "react-router";
+import { NavLink, useParams } from "react-router";
 import { contactsAtom, getContactsAtom, getFolderByIdAtom, selectedFolderAtom } from "../store/foldersAtom";
-import { useEffect } from "react";
-import { Folder, UserPlus, Users, ArrowLeft } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Folder, UserPlus, Users } from "lucide-react";
+import CreateContactMenu from '../ components/widget/СreateContactMenu'
 
+export interface Icontact{
+  id:string,
+  user_id: string,
+  folder_id: string,
+  name: string,
+  phone: string,
+  email: string,
+  note: string,
+  created_at: string,
+  updated_at: string
+}
 
 export default function FolderInfo() {
   const { id } = useParams();
@@ -24,6 +36,12 @@ export default function FolderInfo() {
   console.log(contacts);
 
   const folderColor = mainFolder.color
+
+  
+  const [open, setOpen] = useState(false)
+  const handleClose = () => {
+    setOpen(false)
+  }
   return (
     <div className="max-w-300 m-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
       <div className="flex justify-between">
@@ -47,6 +65,7 @@ export default function FolderInfo() {
           variant="contained"
           color="success"
           startIcon={<UserPlus className="w-5 h-5" />}
+          onClick={() => setOpen(true)}
           sx={{ borderRadius: "12px", textTransform: "none", fontWeight: 600, px: 3, py: 1.2, zIndex: 10,}}>
           Добавить новый контакт
         </Button>
@@ -67,17 +86,27 @@ export default function FolderInfo() {
             <p className="text-slate-500 text-sm mt-1 max-w-xs">Нажмите «Добавить новый контакт», чтобы привязать должника или кредитора к этой папке.</p>
           </div>
           :
-          <div className="flex flex-wrap gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {
-              contacts.map((contact) => (
-                <div className="flex flex-col items-center gap-5">
-                  <UserPlus/>
-                </div>
+              contacts.map((contact:Icontact) => (
+                <NavLink to={``} key={contact.id}>
+                  <div className="flex flex-col w-full lg:flex-row text-center lg:text-start text-gray-200 lg:w-90 lg:h-20 items-center gap-5 p-5 rounded-lg border border-blue-900 bg-slate-900/50 transition-all group hover:bg-slate-800/50 cursor-pointer">
+                    <UserPlus/>
+                    <div className="flex flex-col ">
+                      <p>Name: <span className="font-bold">{contact.name}</span> </p>
+                      <p>Phone: <span className="font-bold">{contact.phone}</span></p>
+                    </div>
+                  </div>
+                </NavLink>
               ))
             }
           </div>
         }
       </section>
+
+      <CreateContactMenu open={open} handleClose={() => handleClose(false)} folderId={id} >
+
+      </CreateContactMenu>
     </div>
   );
 }

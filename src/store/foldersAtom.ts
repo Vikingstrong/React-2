@@ -1,5 +1,6 @@
 import axios from "axios";
 import { atom } from "jotai";
+import type { IContactForm } from "../ components/widget/СreateContactMenu";
 
 const folderApi = 'http://localhost:4000/api/folders'
 const contactsApi = 'http://localhost:4000/api/contacts'
@@ -39,6 +40,19 @@ export const addFolderAtom = atom(null, async(get,set, newFolder) => {
         console.error(error)
     }
 })
+export const delFolderAtom = atom(null, async(get,set,id) => {
+    const token = localStorage.getItem('token')
+    try {
+        await axios.delete(`${folderApi}/${id}`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+        set(getFoldersAtom)
+    } catch (error) {
+        console.error(error)
+    }
+})
 
 export const getFolderByIdAtom = atom(null, async(get,set,id) => {
     const token = localStorage.getItem('token')
@@ -65,5 +79,18 @@ export const getContactsAtom = atom(null, async(get,set,id) => {
         set(contactsAtom, resp.data)
     } catch (error) {
         
+    }
+})
+export const createContactAtom = atom(null, async(get,set,contact:IContactForm) => {
+    const token = localStorage.getItem('token')
+    try {
+        await axios.post(contactsApi, contact, {
+            headers:{
+                Authorization: `Bearer ${token}`
+            }
+        })
+        set(getContactsAtom, contact.folder_id)
+    } catch (error) {
+        console.error(error)   
     }
 })

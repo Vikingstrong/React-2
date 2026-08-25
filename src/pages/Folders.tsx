@@ -1,10 +1,10 @@
 import { useAtom, useAtomValue } from "jotai"
 import { userToken } from "../store/authAtom"
 import { NavLink, useNavigate } from "react-router"
-import { foldersAtom, getFoldersAtom } from "../store/foldersAtom"
-import { Button } from "@mui/material"
-import { EllipsisVertical, Folder, Plus } from "lucide-react"
-import { useEffect, useState } from "react"
+import { delFolderAtom, foldersAtom, getFoldersAtom } from "../store/foldersAtom"
+import { Button, Menu } from "@mui/material"
+import { EllipsisVertical, Folder, Info, Pencil, Plus, Trash2 } from "lucide-react"
+import React, { useEffect, useState } from "react"
 import CreateFolderMenu from "../ components/widget/CreateFolderMenu"
 import { fetchUserAtom } from "../store/userAtom"
 
@@ -25,6 +25,7 @@ export default function Folders() {
 
     const folders = useAtomValue(foldersAtom)
     const [, getFolders] = useAtom(getFoldersAtom)
+    const [, delFolder] = useAtom(delFolderAtom)
 
     useEffect(() => {
         getFolders()
@@ -32,11 +33,20 @@ export default function Folders() {
 
     const [openCreate, setOpenCreate] = useState(false)
 
-    const [,getUser] = useAtom(fetchUserAtom)
-    useEffect(() => {
-      getUser()
-    }, [])
-    
+
+    const [anchorEl, setAnchorEl] = useState(null)
+    const [selectedFolder, setSelectedFolder] = useState({})
+
+    const open = Boolean(anchorEl)
+    const handleOpen = (e: React.MouseEvent<HTMLButtonElement>, folder:Ifolder) => {
+        setAnchorEl(e.currentTarget)
+        setSelectedFolder(folder)
+    }
+    const handleClose = () => {
+        setAnchorEl(null)
+        setSelectedFolder({})
+    }
+
     if(!token){
         navigate('/login')
     }
@@ -67,9 +77,10 @@ export default function Folders() {
                     <div className="flex flex-wrap gap-5">
                         {
                             folders.map((folder:Ifolder) => (
-                                <NavLink to={`/folders/${folder.id}`} key={folder.id}>
-                                    <div className="flex  group overflow-hidden cursor-pointer lg:w-35 relative gap-3 items-center flex-col p-8 rounded-lg bg-slate-900/40 border border-slate-800/80 hover:border-slate-700/80 hover:bg-slate-800/50 transition-all duration-200">
-                                        <EllipsisVertical className="absolute w-8 h-8 p-1 -right-7 top-2 group-hover:-translate-x-8 transition-all hover:bg-[#2a2b2b87] rounded-4xl" color="#ffffff" />
+                                <div key={folder.id} className="group overflow-hidden relative">
+                                <EllipsisVertical onClick={(e) => handleOpen(e, folder)} className="absolute z-10 cursor-pointer w-8 h-8 p-1 -right-7 top-2 group-hover:-translate-x-8 transition-all hover:bg-[#2a2b2b87] rounded-4xl" color="#ffffff" />
+                                <NavLink to={`/folders/${folder.id}`}>
+                                    <div className="flex cursor-pointer lg:w-35 gap-3 items-center flex-col p-8 rounded-lg bg-slate-900/40 border border-slate-800/80 hover:border-slate-700/80 hover:bg-slate-800/50 transition-all duration-200">
                                         <Folder 
                                             style={{
                                               fill: folder.color,
@@ -81,11 +92,46 @@ export default function Folders() {
                                         <p className="font-semibold">{folder.name}</p>
                                     </div>
                                 </NavLink>
+                                </div>
                             ))
                         }
                     </div>
                 }
             </section>
+
+            <Menu
+                anchorEl={anchorEl}
+                open={open}
+                onClose={handleClose}
+                slotProps={{
+                   paper: {
+                     sx: {
+                       bgcolor: "#0f172a", 
+                       color: "#ffffff",
+                       border: "1px solid #1e293b",
+                       borderRadius: "12px",
+                       boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.5)",
+                     },
+                   },
+                 }}
+            >
+                <div className="flex flex-col gap-5 p-4">
+                    <div onClick={() => {
+                            delFolder(selectedFolder.id)
+                            handleClose()
+                        }} className="flex items-center gap-3 rounded-lg p-2 text-white cursor-pointer bg-red-800 transition-all hover:bg-red-500 hover:scale-110">
+                        <Trash2 />
+                    </div>
+                    <div className="flex items-center gap-3 rounded-lg p-2 text-white cursor-pointer bg-orange-600 transition-all hover:bg-orange-400 hover:scale-110">
+                        <Pencil />
+                    </div>
+                    <div className="flex items-center gap-3 rounded-lg p-2 text-white cursor-pointer bg-blue-800 transition-all hover:bg-blue-500 hover:scale-110">
+                        <NavLink to={`/folders/${selectedFolder.id}`}>
+                            <Info />
+                        </NavLink>
+                    </div>
+                </div>
+            </Menu>
 
             <CreateFolderMenu open={openCreate} onClose={() => setOpenCreate(false)}/>
         </>

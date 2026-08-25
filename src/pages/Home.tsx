@@ -8,11 +8,6 @@ export default function Home() {
   const nameUser = localStorage.getItem("name");
   const token = useAtomValue(userToken);
 
-  const [,getUser] = useAtom(fetchUserAtom)
-  useEffect(() => {
-    getUser()
-  }, [])
-
   const features = [
     {
       icon: <ShieldCheck className="w-6 h-6 text-emerald-400 shrink-0" />,
